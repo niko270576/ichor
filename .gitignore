@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyz
+*.so
+*.dll
+*.dylib
+μοντέλα/
+models/
+.env
+*.jks
