@@ -1,0 +1,34 @@
+ichor
+# Everything in one language: a small Nous neural network, a fast function, "match" and tests.
+# The big Nous 2 models (size, texts, train) go in the same program too.
+import random
+
+fast def inside_circle(x: float, y: float) -> bool:
+    return x * x + y * y < 1.0
+
+X, Y = [], []
+for _ in range(400):
+    x, y = random.uniform(-1.5, 1.5), random.uniform(-1.5, 1.5)
+    X.append([x, y])
+    Y.append("inside" if inside_circle(x, y) else "outside")
+
+model Eye:
+    input 2
+    dense 16, relu
+    dense 2, softmax
+
+train Eye, X, Y, epochs=80
+correct = round(100 * Eye.score(X, Y))
+print f"The neural network gets {correct}% right."
+
+match Eye.predict([0.1, 0.2]):
+    case "inside":
+        print "(0.1, 0.2) is inside the circle."
+    case other:
+        print "(0.1, 0.2) came out", other
+
+test "the centre is inside":
+    assert inside_circle(0.0, 0.0)
+
+test "far away is outside" (random):
+    assert not inside_circle(1.0 + random.real(), 1.0)

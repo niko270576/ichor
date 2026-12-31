@@ -1,0 +1,70 @@
+ιχώρ
+# Κώδικας Rust και Blood μέσα στο πρόγραμμα: γράψε «rust:» ή «blood:» και από κάτω τον κώδικα, με εσοχή.
+# Κάθε «pub fn» γίνεται συνάρτηση της Νους. Τον κώδικα τον μεταφράζει ο αληθινός compiler τους, μία φορά.
+# Χρειάζεσαι τον compiler της κάθε γλώσσας. Αν λείπει, γράψε μία φορά: εγκατάσταση("rust") ή εγκατάσταση("blood")
+import time
+
+rust:
+    // Η Rust ελέγχει τα όρια της λίστας και την υπερχείλιση, και σταματάει αντί να κάνει λάθος στα κρυφά.
+    pub fn πρώτοι_rust(limit: i64) -> i64 {
+        let mut count = 0;
+        for n in 2..limit {
+            let mut d = 2;
+            let mut prime = true;
+            while d * d <= n {
+                if n % d == 0 { prime = false; break; }
+                d += 1;
+            }
+            if prime { count += 1; }
+        }
+        count
+    }
+    pub fn φωνή(text: &str) -> String { format!("{}!", text.to_uppercase()) }
+    pub fn τετράγωνα(n: i64) -> Vec<i64> { (1..=n).map(|i| i * i).collect() }
+
+blood:
+    // Η Blood (από την Anomaly) κάνει κι αυτή κώδικα μηχανής, με ελέγχους στη μνήμη και στους αριθμούς.
+    // Στη Blood τα ονόματα γράφονται με λατινικά· η Rust δέχεται και ελληνικά.
+    pub fn primes_blood(limit: i64) -> i64 {
+        let count: i64 = 0
+        for n in 2..limit {
+            let d: i64 = 2
+            let prime = true
+            while d * d <= n {
+                if n % d == 0 { prime = false; break }
+                d += 1
+            }
+            if prime { count += 1 }
+        }
+        count
+    }
+    pub fn average(xs: [f64]) -> f64 {
+        let s = 0.0
+        for x in xs { s += x }
+        s / xs.len().to_f64()
+    }
+
+συνάρτηση πρώτοι_python(όριο):
+    πλήθος = 0
+    για ν σε range(2, όριο):
+        πρώτος = αλήθεια
+        δ = 2
+        όσο δ * δ <= ν:
+            αν ν % δ == 0:
+                πρώτος = ψέμα
+                σπάσε
+            δ += 1
+        αν πρώτος:
+            πλήθος += 1
+    επέστρεψε πλήθος
+
+τύπωσε(φωνή("καλή χρονιά"), τετράγωνα(5), average([2.0, 4.0, 9.0]))
+
+για όνομα, φ σε [("Rust", πρώτοι_rust), ("Blood", primes_blood), ("Python", πρώτοι_python)]:
+    α = time.time()
+    ν = φ(300_000)
+    τύπωσε(f"{όνομα:7} {ν} πρώτοι σε {time.time() - α:.3f} δευτερόλεπτα")
+
+δοκιμή "Rust, Blood και Python βρίσκουν το ίδιο" (τυχαίο):
+    ν = τυχαίο.ανάμεσα(2, 2000)
+    βεβαιώσου πρώτοι_rust(ν) == primes_blood(ν) == πρώτοι_python(ν)

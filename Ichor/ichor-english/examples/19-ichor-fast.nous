@@ -1,0 +1,50 @@
+ichor
+# Ichor turns a function into machine code, like Rust and Blood: write "fast" in front of it.
+# It finds the types by itself. If you like, you write them, as in Rust:  n: int  ->  int
+import time
+
+fast def primes_below(limit: int) -> int:
+    count = 0
+    for n in range(2, limit):
+        prime = True
+        d = 2
+        while d * d <= n:
+            if n % d == 0:
+                prime = False
+                break
+            d += 1
+        if prime:
+            count += 1
+    return count
+
+def primes_plain(limit):
+    count = 0
+    for n in range(2, limit):
+        prime = True
+        d = 2
+        while d * d <= n:
+            if n % d == 0:
+                prime = False
+                break
+            d += 1
+        if prime:
+            count += 1
+    return count
+
+fast def average(values):
+    total = 0.0
+    for v in values:
+        total += v
+    return total / len(values)
+
+n = 300_000
+start_time = time.perf_counter()
+a = primes_below(n)
+quick = time.perf_counter() - start_time
+start_time = time.perf_counter()
+b = primes_plain(n)
+plain = time.perf_counter() - start_time
+print f"Primes below {n}: {a}"
+print f"Fast function:  {quick:.3f} seconds (the first time includes translating it)"
+print f"Plain function: {plain:.3f} seconds"
+print "Average:", average([4, 8, 15, 16, 23, 42])

@@ -1,0 +1,69 @@
+ichor
+# Rust and Blood code inside the program: write "rust:" or "blood:" and the code below it, indented.
+# Every "pub fn" becomes a Nous function. Their real compiler translates the code, once.
+# You need each language's compiler. If it is missing, write once: install("rust") or install("blood")
+import time
+
+rust:
+    // Rust checks list bounds and overflow, and stops instead of going wrong in secret.
+    pub fn primes_rust(limit: i64) -> i64 {
+        let mut count = 0;
+        for n in 2..limit {
+            let mut d = 2;
+            let mut prime = true;
+            while d * d <= n {
+                if n % d == 0 { prime = false; break; }
+                d += 1;
+            }
+            if prime { count += 1; }
+        }
+        count
+    }
+    pub fn shout(text: &str) -> String { format!("{}!", text.to_uppercase()) }
+    pub fn squares(n: i64) -> Vec<i64> { (1..=n).map(|i| i * i).collect() }
+
+blood:
+    // Blood (from Anomaly) also makes machine code, with checks on memory and numbers.
+    pub fn primes_blood(limit: i64) -> i64 {
+        let count: i64 = 0
+        for n in 2..limit {
+            let d: i64 = 2
+            let prime = true
+            while d * d <= n {
+                if n % d == 0 { prime = false; break }
+                d += 1
+            }
+            if prime { count += 1 }
+        }
+        count
+    }
+    pub fn average(xs: [f64]) -> f64 {
+        let s = 0.0
+        for x in xs { s += x }
+        s / xs.len().to_f64()
+    }
+
+def primes_python(limit):
+    count = 0
+    for n in range(2, limit):
+        prime = True
+        d = 2
+        while d * d <= n:
+            if n % d == 0:
+                prime = False
+                break
+            d += 1
+        if prime:
+            count += 1
+    return count
+
+print(shout("happy new year"), squares(5), average([2.0, 4.0, 9.0]))
+
+for name, f in [("Rust", primes_rust), ("Blood", primes_blood), ("Python", primes_python)]:
+    t = time.time()
+    n = f(300_000)
+    print(f"{name:7} {n} primes in {time.time() - t:.3f} seconds")
+
+test "Rust, Blood and Python find the same" (random):
+    n = random.between(2, 2000)
+    assert primes_rust(n) == primes_blood(n) == primes_python(n)

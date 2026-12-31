@@ -1,0 +1,24 @@
+ichor
+# Tests inside the program, like in Blood and Rust. They run by themselves at the end.
+# With (random) the test runs 100 times with random values, and if it fails it shrinks the example by itself.
+
+fast def pages(rows):
+    # 25 rows on each page. It has a bug: the last, half-full page is lost.
+    return rows // 25
+
+def pages_fixed(rows):
+    return (rows + 24) // 25
+
+test "50 rows are 2 pages":
+    assert pages(50) == 2
+
+test "all rows fit" (random):
+    rows = random.pick(1000)
+    assert pages(rows) * 25 >= rows
+
+test "the fixed version" (random):
+    rows = random.pick(1000)
+    assert pages_fixed(rows) * 25 >= rows
+
+print "Running the program. The tests follow."
+# The second test will fail and show the smallest example: 1 row.

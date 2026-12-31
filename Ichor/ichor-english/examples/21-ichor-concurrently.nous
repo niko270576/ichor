@@ -1,0 +1,26 @@
+ichor
+# "concurrently": many things at once, and it waits for all of them, like Blood's tasks.
+# Here three questions go to the AI together: they finish in the time of the slowest, not of all three.
+import time
+
+start_time = time.perf_counter()
+concurrently:
+    poem = ask "Write a two-line poem about the sea."
+    joke = ask "Tell a short joke about programmers."
+    fact = ask "Tell an interesting fact about the Sun, in one sentence."
+print poem
+print joke
+print fact
+print f"All three in {time.perf_counter() - start_time:.1f} seconds."
+
+# "concurrently for": every item of the list together with the others.
+fast def hard(n):
+    s = 0
+    for i in range(n):
+        s = (s + i * i) % 1_000_003
+    return s
+
+results = {}
+concurrently for n in [2_000_000, 3_000_000, 4_000_000, 5_000_000]:
+    results[n] = hard(n)
+print results
